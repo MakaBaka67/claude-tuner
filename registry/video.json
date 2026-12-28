@@ -1,0 +1,17 @@
+{
+  "role": "video",
+  "description": "Video creation and editing pack for local FFmpeg media pipelines and programmatic Remotion video generation.",
+  "mcp_servers": [],
+  "git_repos": [
+    {
+      "name": "video-creator/ffmpeg-mcp",
+      "url": "https://github.com/video-creator/ffmpeg-mcp.git",
+      "description": "FFmpeg-based MCP server for local video trimming, stitching, overlays, scaling, and frame extraction (check repo README for macOS/platform support)."
+    },
+    {
+      "name": "techdou-cli/remotion-video",
+      "url": "https://github.com/techdou-cli/remotion-video.git",
+      "description": "Agent-driven Remotion video generation service combining an MCP server, TTS, and provider system."
+    }
+  ]
+}
