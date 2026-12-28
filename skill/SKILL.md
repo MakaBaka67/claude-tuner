@@ -1,19 +1,22 @@
 ---
 name: tune
-description: Discover, install, and configure GitHub repositories, MCP servers, and CLAUDE.md templates for a user's role (coder, gamedev, video, or a custom goal).
+description: Discovers and installs Claude Code role packs and reusable skills. Use when a user wants Claude configured for coding, games, video, or another kind of work.
 ---
 
 # Tune Claude Code for a role
 
-When the user invokes `/tune <role or goal>`:
-
-1. Identify the closest built-in role pack: `coder`, `gamedev`, or `video`.
-2. For a custom goal, use the goal as the discovery query.
-3. Preview the plan first with `python3 tuner.py "<role or goal>" --discover --dry-run` (or the corresponding built-in role with `--dry-run`).
-4. Explain which repositories, MCP commands, and instructions are proposed.
+1. Identify the closest built-in role pack: coder, gamedev, or video.
+2. Explain that the pack adds role instructions and installs listed skills; it does not fine-tune or retrain Claude.
+3. Preview first with python3 tuner.py <role> --dry-run.
+4. Show the proposed GitHub repositories, MCP commands, instruction template, and role-specific skills.
 5. Ask for confirmation before installation.
-6. Only after approval, run `python3 tuner.py <role>` without `--dry-run`.
-7. Run `claude mcp list` when the Claude Code CLI is available and report what was successfully registered.
-8. Be transparent about failures, missing prerequisites, and unsupported roles.
+6. After approval, run python3 tuner.py <role> and report exactly what installed or was skipped.
+7. Check installed skill folders under ~/.claude/skills/ and run claude mcp list when the Claude Code CLI is available.
+8. For custom goals, use --discover --dry-run and review public repository results before installing.
 
-Never claim a repository, MCP server, or dependency was installed unless it was verified.
+Use python3 tuner.py --list-skills to show the entire catalogue.
+Use python3 tuner.py --install-skills --dry-run to preview all skills.
+Use python3 tuner.py --install-skills to install all bundled skills.
+Use repeated --skill arguments to install selected skills, for example --install-skills --skill code-review --skill game-development.
+
+Never overwrite a customized personal skill. Never claim a tool or skill was installed unless the destination was verified.

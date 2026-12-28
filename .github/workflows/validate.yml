@@ -8,6 +8,8 @@ on:
       - "registry/**"
       - "templates/**"
       - "skill/**"
+      - "skills/**"
+      - "tests/**"
       - ".github/workflows/validate.yml"
   pull_request:
     paths:
@@ -89,7 +91,40 @@ jobs:
                   raise SystemExit(f"{path}: missing template {template}")
 
           print(f"Validated {len(files)} role pack(s).")
+          skills = sorted(Path("skills").glob("*/SKILL.md"))
+          if not skills:
+              raise SystemExit("No bundled skills found.")
+          for path in skills:
+              content = path.read_text(encoding="utf-8")
+              lines = content.splitlines()
+              if not lines or lines[0].strip() != "---":
+                  raise SystemExit(f"{path}: missing YAML frontmatter")
+              try:
+                  end = lines.index("---", 1)
+              except ValueError:
+                  raise SystemExit(f"{path}: unterminated YAML frontmatter")
+              fields = {}
+              for line in lines[1:end]:
+                  if ":" in line:
+                      key, value = line.split(":", 1)
+                      fields[key.strip()] = value.strip()
+              if fields.get("name") != path.parent.name:
+                  raise SystemExit(f"{path}: name must match folder")
+              if not fields.get("description") or not content[end + 1:]:
+                  raise SystemExit(f"{path}: description or skill body missing")
+          print(f"Validated {len(skills)} skill(s).")
           PY
+
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Smoke-test CLI
+        run: |
+          python tuner.py --list-skills
+          python tuner.py --install-skills --dry-run
+          python tuner.py coder --dry-run
+          python tuner.py gamedev --dry-run
+          python tuner.py video --dry-run
 
       - name: Smoke-test role previews
         run: |

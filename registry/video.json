@@ -13,5 +13,14 @@
       "url": "https://github.com/techdou-cli/remotion-video.git",
       "description": "Agent-driven Remotion video generation service combining an MCP server, TTS, and provider system."
     }
+  ],
+  "skills": [
+    "project-planning",
+    "video-production",
+    "video-editing",
+    "3d-art-animation",
+    "research-fact-checking",
+    "writing-editing",
+    "marketing-content"
   ]
 }

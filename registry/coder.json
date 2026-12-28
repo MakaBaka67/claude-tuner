@@ -4,11 +4,19 @@
   "mcp_servers": [
     {
       "name": "context7",
-      "command": ["npx", "-y", "@upstash/context7-mcp"]
+      "command": [
+        "npx",
+        "-y",
+        "@upstash/context7-mcp"
+      ]
     },
     {
       "name": "desktop-commander",
-      "command": ["npx", "-y", "@wonderwhy-er/desktop-commander"]
+      "command": [
+        "npx",
+        "-y",
+        "@wonderwhy-er/desktop-commander"
+      ]
     }
   ],
   "git_repos": [
@@ -37,5 +45,19 @@
       "url": "https://github.com/quemsah/awesome-claude-plugins.git",
       "description": "Automated index of popular Claude Code plugins and skills across GitHub."
     }
+  ],
+  "skills": [
+    "project-planning",
+    "debugging",
+    "code-review",
+    "test-engineering",
+    "security-review",
+    "git-workflow",
+    "frontend-development",
+    "backend-development",
+    "api-design",
+    "mobile-development",
+    "devops-deployment",
+    "automation-scripting"
   ]
 }

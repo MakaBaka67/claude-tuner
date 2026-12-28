@@ -19,6 +19,8 @@ Tell `claude-tuner` what kind of work you do—software engineering, game develo
 - [Requirements](#requirements)
 - [Installation](#installation)
 - [Quick start](#quick-start)
+- [Skill library](#skill-library)
+- [List and install skills](#list-and-install-skills)
 - [Use the /tune skill](#use-the-tune-skill)
 - [What happens during installation?](#what-happens-during-installation)
 - [Configuration locations](#configuration-locations)
@@ -44,6 +46,9 @@ It is intentionally lightweight: it uses Python's standard library, keeps role p
 - **Claude Code MCP registration:** configured MCP commands are added through the `claude mcp add` CLI when it is available.
 - **Role instructions:** matching templates are added to `~/.claude/CLAUDE.md`.
 - **Role template updates:** marked template sections can be refreshed without duplicating the same managed block.
+- **25 reusable skills:** focused workflows for software, games, video, AI, research, data, writing, learning, and marketing.
+- **Skill installer:** list the catalogue, preview installation, install all skills, or select individual skills.
+- **Safe installation:** copies skills to your personal Claude Code directory and never overwrites a different existing skill.
 - **Claude Code slash command:** the included skill exposes a `/tune` workflow.
 - **No Python package dependencies:** the CLI relies on the Python standard library.
 
@@ -142,6 +147,49 @@ claude mcp list
 
 The exact commands required by a server can change. Follow that server's official installation and configuration documentation if registration fails.
 
+## Skill library
+
+The repository includes 25 task-focused Claude Code skills. Each skill is stored in its own folder with a SKILL.md file and a short trigger description.
+
+| Area | Skills |
+|---|---|
+| Software and engineering | Planning, debugging, code review, testing, security, Git, frontend, backend, API, mobile, DevOps, automation |
+| Games and creative | Game design, game development, video production, video editing, 3D art and animation |
+| AI, research, and data | AI/ML engineering, data analysis, research and fact-checking, spreadsheet analysis |
+| General work | Writing and editing, learning tutor, marketing content, Claude Code role tuning |
+
+See [skills/README.md](skills/README.md) for the full catalogue and authoring instructions.
+
+## List and install skills
+
+List every bundled skill:
+
+```bash
+python3 tuner.py --list-skills
+```
+
+Preview installation without changing your computer:
+
+```bash
+python3 tuner.py --install-skills --dry-run
+```
+
+Install all skills after reviewing the preview:
+
+```bash
+python3 tuner.py --install-skills
+```
+
+Install only selected skills:
+
+```bash
+python3 tuner.py --install-skills --skill code-review --skill game-development --skill video-editing
+```
+
+On Windows PowerShell, use `py -3` instead of `python3`.
+
+Skills are installed to `~/.claude/skills/<skill-name>/SKILL.md`, so they are available across Claude Code projects on that machine. Existing customized skills are never overwritten. Start or restart Claude Code after installation, then invoke a skill such as `/code-review` or `/video-editing`.
+
 ## Use the /tune skill
 
 The repository includes a Claude Code skill at `skill/SKILL.md`. To install it in your personal Claude Code skills directory:
@@ -189,7 +237,8 @@ GitHub discovery currently requests up to five repositories, sorts by stars, and
 |---|---|
 | Curated role packs | `registry/*.json` |
 | Role instruction templates | `templates/*.CLAUDE.md` |
-| Claude Code skill | `skill/SKILL.md` |
+| Tune command skill | `skill/SKILL.md` |
+| Reusable skills | `skills/<skill-name>/SKILL.md` |
 | Cloned repositories | `~/.claude/tuner-repos/` |
 | Claude instruction file | `~/.claude/CLAUDE.md` |
 
@@ -277,3 +326,10 @@ This project is released under the [MIT License](LICENSE). Third-party repositor
 Built for developers who want a repeatable, inspectable way to prepare Claude Code for different workflows.
 
 For copy-ready repository About metadata, the recommended short description, topic tags, and social-preview guidance, see [docs/REPOSITORY-METADATA.md](docs/REPOSITORY-METADATA.md).
+
+
+## Skill format
+
+Every bundled skill follows Claude Code's folder-based skill format: a separate directory containing SKILL.md with YAML frontmatter and task instructions. Skills are Markdown workflows; they do not by themselves install external programs, grant permissions, or connect paid services.
+
+To add a skill, create `skills/<kebab-case-name>/SKILL.md`, make the frontmatter name match the folder, and write a concise description that tells Claude when to use it. Add the skill to the catalogue and, when appropriate, to a role pack's skills list.

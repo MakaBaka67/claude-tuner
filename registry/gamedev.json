@@ -4,7 +4,10 @@
   "mcp_servers": [
     {
       "name": "blender",
-      "command": ["uvx", "mcp-for-blender"]
+      "command": [
+        "uvx",
+        "mcp-for-blender"
+      ]
     }
   ],
   "git_repos": [
@@ -33,5 +36,14 @@
       "url": "https://github.com/ahujasid/mcp-for-blender.git",
       "description": "Community MCP plugin for prompt-assisted 3D modeling, materials, and scene control in Blender."
     }
+  ],
+  "skills": [
+    "project-planning",
+    "game-design",
+    "game-development",
+    "3d-art-animation",
+    "debugging",
+    "test-engineering",
+    "code-review"
   ]
 }
