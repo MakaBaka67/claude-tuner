@@ -1,0 +1,92 @@
+name: Validate project
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "tuner.py"
+      - "registry/**"
+      - "templates/**"
+      - "skill/**"
+      - ".github/workflows/validate.yml"
+  pull_request:
+    paths:
+      - "tuner.py"
+      - "registry/**"
+      - "templates/**"
+      - "skill/**"
+      - ".github/workflows/validate.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Python and registry validation
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.11", "3.13"]
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Compile CLI
+        run: python -m py_compile tuner.py
+
+      - name: Validate registry JSON and structure
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          registry = Path("registry")
+          templates = Path("templates")
+          files = sorted(registry.glob("*.json"))
+          if not files:
+              raise SystemExit("No role registry JSON files found.")
+
+          for path in files:
+              data = json.loads(path.read_text(encoding="utf-8"))
+              required = ("role", "description", "mcp_servers", "git_repos")
+              missing = [key for key in required if key not in data]
+              if missing:
+                  raise SystemExit(f"{path}: missing keys: {missing}")
+              if data["role"] != path.stem:
+                  raise SystemExit(f"{path}: role must match filename stem")
+              if not isinstance(data["mcp_servers"], list):
+                  raise SystemExit(f"{path}: mcp_servers must be a list")
+              if not isinstance(data["git_repos"], list):
+                  raise SystemExit(f"{path}: git_repos must be a list")
+
+              for item in data["mcp_servers"]:
+                  if not isinstance(item.get("name"), str) or not item["name"].strip():
+                      raise SystemExit(f"{path}: MCP server is missing a name")
+                  command = item.get("command")
+                  if not isinstance(command, list) or not command or not all(
+                      isinstance(part, str) and part for part in command
+                  ):
+                      raise SystemExit(f"{path}: MCP command must be a non-empty string list")
+
+              for item in data["git_repos"]:
+                  if not isinstance(item.get("name"), str) or "/" not in item["name"]:
+                      raise SystemExit(f"{path}: repository name must be owner/repository")
+                  url = item.get("url", "")
+                  if not isinstance(url, str) or not url.startswith("https://github.com/"):
+                      raise SystemExit(f"{path}: repository URL must use https://github.com/")
+                  if not item.get("description", "").strip():
+                      raise SystemExit(f"{path}: repository description is required")
+
+              template = templates / f"{path.stem}.CLAUDE.md"
+              if not template.is_file():
+                  raise SystemExit(f"{path}: missing template {template}")
+
+          print(f"Validated {len(files)} role pack(s).")
+          PY
