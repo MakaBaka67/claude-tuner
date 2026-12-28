@@ -275,3 +275,5 @@ This project is released under the [MIT License](LICENSE). Third-party repositor
 ---
 
 Built for developers who want a repeatable, inspectable way to prepare Claude Code for different workflows.
+
+For copy-ready repository About metadata, the recommended short description, topic tags, and social-preview guidance, see [docs/REPOSITORY-METADATA.md](docs/REPOSITORY-METADATA.md).
