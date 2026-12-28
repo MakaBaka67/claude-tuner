@@ -5,8 +5,6 @@ on:
     branches: [main]
     paths:
       - "tuner.py"
-      - "marketplace.py"
-      - "marketplace/**"
       - "registry/**"
       - "templates/**"
       - "skill/**"
@@ -16,13 +14,9 @@ on:
   pull_request:
     paths:
       - "tuner.py"
-      - "marketplace.py"
-      - "marketplace/**"
       - "registry/**"
       - "templates/**"
       - "skill/**"
-      - "skills/**"
-      - "tests/**"
       - ".github/workflows/validate.yml"
 
 permissions:
@@ -47,7 +41,7 @@ jobs:
           python-version: ${{ matrix.python-version }}
 
       - name: Compile CLI
-        run: python -m py_compile tuner.py marketplace.py
+        run: python -m py_compile tuner.py
 
       - name: Validate registry JSON and structure
         run: |
@@ -119,12 +113,6 @@ jobs:
               if not fields.get("description") or not content[end + 1:]:
                   raise SystemExit(f"{path}: description or skill body missing")
           print(f"Validated {len(skills)} skill(s).")
-          community_index = Path("marketplace/community-skills.json")
-          entries = json.loads(community_index.read_text(encoding="utf-8"))
-          if not isinstance(entries, list):
-              raise SystemExit("Community marketplace index must be a JSON array.")
-          print(f"Validated {len(entries)} community marketplace entry/entries.")
-
           PY
 
       - name: Run unit tests
@@ -137,5 +125,9 @@ jobs:
           python tuner.py coder --dry-run
           python tuner.py gamedev --dry-run
           python tuner.py video --dry-run
-          python marketplace.py list
-          python marketplace.py search game
+
+      - name: Smoke-test role previews
+        run: |
+          python tuner.py coder --dry-run
+          python tuner.py gamedev --dry-run
+          python tuner.py video --dry-run

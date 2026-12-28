@@ -38,7 +38,7 @@ It is intentionally lightweight: it uses Python's standard library, keeps role p
 
 ## Features
 
-- **Role-based packs:** separate registries and instruction templates for coding, game development, and video creation.
+- **Role-based packs:** 13 built-in profiles for software engineering, game development, video creation, data analysis, research, writing, marketing, study, DevOps, security, automation, product management, and UX design.
 - **GitHub discovery:** search GitHub's public repository API for tools related to a role or custom task.
 - **Preview mode:** use `--dry-run` to inspect a proposed setup before making changes.
 - **Confirmation before changes:** asks before cloning repositories, registering MCP servers, or editing Claude instructions.
@@ -58,6 +58,16 @@ It is intentionally lightweight: it uses Python's standard library, keeps role p
 | Software engineer | `registry/coder.json` | `templates/coder.CLAUDE.md` | Code navigation, documentation, GitHub workflows, testing |
 | Game developer | `registry/gamedev.json` | `templates/gamedev.CLAUDE.md` | Game design and development workflows |
 | Video creator | `registry/video.json` | `templates/video.CLAUDE.md` | Video editing, production and rendering |
+| Data analyst | `registry/data-analyst.json` | `templates/data-analyst.CLAUDE.md` | Data cleaning, SQL, analysis, visualization and reporting |
+| Researcher | `registry/researcher.json` | `templates/researcher.CLAUDE.md` | Evidence gathering, source evaluation and synthesis |
+| Writer | `registry/writer.json` | `templates/writer.CLAUDE.md` | Drafting, editing and publishing |
+| Marketer | `registry/marketer.json` | `templates/marketer.CLAUDE.md` | Audience research, messaging and campaigns |
+| Student | `registry/student.json` | `templates/student.CLAUDE.md` | Learning, revision and academic research |
+| DevOps engineer | `registry/devops.json` | `templates/devops.CLAUDE.md` | CI/CD, deployment, reliability and infrastructure |
+| Security engineer | `registry/security.json` | `templates/security.CLAUDE.md` | Secure code review and application security |
+| Automation engineer | `registry/automation.json` | `templates/automation.CLAUDE.md` | Scripting, integrations and repeatable workflows |
+| Product manager | `registry/product-manager.json` | `templates/product-manager.CLAUDE.md` | Product discovery, requirements and prioritization |
+| UX designer | `registry/designer.json` | `templates/designer.CLAUDE.md` | User flows, interface design and accessibility |
 
 Role packs are editable JSON. Third-party repositories and MCP servers are suggestions, not security-reviewed endorsements. Check their documentation, maintenance status, requirements, and licenses before use.
 
