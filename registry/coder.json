@@ -1,0 +1,41 @@
+{
+  "role": "coder",
+  "description": "Software engineering pack with live library docs, GitHub ops, semantic AST search, browser testing, and reusable skills.",
+  "mcp_servers": [
+    {
+      "name": "context7",
+      "command": ["npx", "-y", "@upstash/context7-mcp"]
+    },
+    {
+      "name": "desktop-commander",
+      "command": ["npx", "-y", "@wonderwhy-er/desktop-commander"]
+    }
+  ],
+  "git_repos": [
+    {
+      "name": "github/github-mcp-server",
+      "url": "https://github.com/github/github-mcp-server.git",
+      "description": "Official GitHub MCP server for repo search, pull requests, issues, and Actions CI/CD workflows."
+    },
+    {
+      "name": "oraios/serena",
+      "url": "https://github.com/oraios/serena.git",
+      "description": "Tree-sitter AST semantic code search, symbol-level navigation, and token-efficient refactoring."
+    },
+    {
+      "name": "microsoft/playwright-mcp",
+      "url": "https://github.com/microsoft/playwright-mcp.git",
+      "description": "Official Playwright MCP server for browser automation, inspection, and UI testing."
+    },
+    {
+      "name": "ComposioHQ/awesome-claude-skills",
+      "url": "https://github.com/ComposioHQ/awesome-claude-skills.git",
+      "description": "Curated collection of reusable Claude agent skills and app integrations."
+    },
+    {
+      "name": "quemsah/awesome-claude-plugins",
+      "url": "https://github.com/quemsah/awesome-claude-plugins.git",
+      "description": "Automated index of popular Claude Code plugins and skills across GitHub."
+    }
+  ]
+}
