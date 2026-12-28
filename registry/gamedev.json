@@ -1,0 +1,37 @@
+{
+  "role": "gamedev",
+  "description": "Game development pack connecting Claude to Unity, Godot, Unreal Engine, and Blender 3D.",
+  "mcp_servers": [
+    {
+      "name": "blender",
+      "command": ["uvx", "mcp-for-blender"]
+    }
+  ],
+  "git_repos": [
+    {
+      "name": "IvanMurzak/GameDev-MCP-Server",
+      "url": "https://github.com/IvanMurzak/GameDev-MCP-Server.git",
+      "description": "Engine-agnostic MCP server shared by Unity-MCP, Godot-MCP, and Unreal-MCP."
+    },
+    {
+      "name": "IvanMurzak/Unity-MCP",
+      "url": "https://github.com/ivanmurzak/unity-mcp.git",
+      "description": "Unity Editor MCP plugin and CLI for managing scenes, prefabs, C# scripts, and PlayMode/EditMode tests."
+    },
+    {
+      "name": "IvanMurzak/Godot-MCP",
+      "url": "https://github.com/IvanMurzak/Godot-MCP.git",
+      "description": "Godot 4.3+ (.NET) editor addon and CLI connecting Claude to the Godot Editor."
+    },
+    {
+      "name": "IvanMurzak/Unreal-MCP",
+      "url": "https://github.com/IvanMurzak/Unreal-MCP.git",
+      "description": "Unreal Engine 5.5+ C++ editor plugin and bridge connecting Unreal Editor to AI agents."
+    },
+    {
+      "name": "ahujasid/mcp-for-blender",
+      "url": "https://github.com/ahujasid/mcp-for-blender.git",
+      "description": "Community MCP plugin for prompt-assisted 3D modeling, materials, and scene control in Blender."
+    }
+  ]
+}
