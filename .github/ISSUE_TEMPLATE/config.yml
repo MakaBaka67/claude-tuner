@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Read the documentation
+    url: https://github.com/mrdecomantre-hash/claude-tuner#readme
+    about: Check installation, usage, and troubleshooting.
+  - name: Security reporting
+    url: https://github.com/mrdecomantre-hash/claude-tuner/blob/main/SECURITY.md
+    about: Do not report exploitable vulnerabilities in public issues.

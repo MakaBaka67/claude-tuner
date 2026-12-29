@@ -3,28 +3,15 @@ name: Validate project
 on:
   push:
     branches: [main]
-    paths:
-      - "tuner.py"
-      - "registry/**"
-      - "templates/**"
-      - "skill/**"
-      - "skills/**"
-      - "tests/**"
-      - ".github/workflows/validate.yml"
   pull_request:
-    paths:
-      - "tuner.py"
-      - "registry/**"
-      - "templates/**"
-      - "skill/**"
-      - ".github/workflows/validate.yml"
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
   validate:
-    name: Python and registry validation
+    name: Python and project validation
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
@@ -40,10 +27,10 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
 
-      - name: Compile CLI
-        run: python -m py_compile tuner.py
+      - name: Compile Python entry points
+        run: python -m py_compile tuner.py marketplace.py
 
-      - name: Validate registry JSON and structure
+      - name: Validate role packs, skills, and marketplace catalogue
         run: |
           python - <<'PY'
           import json
@@ -51,11 +38,10 @@ jobs:
 
           registry = Path("registry")
           templates = Path("templates")
-          files = sorted(registry.glob("*.json"))
-          if not files:
+          packs = sorted(registry.glob("*.json"))
+          if not packs:
               raise SystemExit("No role registry JSON files found.")
-
-          for path in files:
+          for path in packs:
               data = json.loads(path.read_text(encoding="utf-8"))
               required = ("role", "description", "mcp_servers", "git_repos")
               missing = [key for key in required if key not in data]
@@ -63,40 +49,32 @@ jobs:
                   raise SystemExit(f"{path}: missing keys: {missing}")
               if data["role"] != path.stem:
                   raise SystemExit(f"{path}: role must match filename stem")
-              if not isinstance(data["mcp_servers"], list):
-                  raise SystemExit(f"{path}: mcp_servers must be a list")
-              if not isinstance(data["git_repos"], list):
-                  raise SystemExit(f"{path}: git_repos must be a list")
-
+              for key in ("mcp_servers", "git_repos"):
+                  if not isinstance(data[key], list):
+                      raise SystemExit(f"{path}: {key} must be a list")
+              if "skills" in data and not isinstance(data["skills"], list):
+                  raise SystemExit(f"{path}: skills must be a list")
               for item in data["mcp_servers"]:
-                  if not isinstance(item.get("name"), str) or not item["name"].strip():
-                      raise SystemExit(f"{path}: MCP server is missing a name")
                   command = item.get("command")
-                  if not isinstance(command, list) or not command or not all(
-                      isinstance(part, str) and part for part in command
-                  ):
-                      raise SystemExit(f"{path}: MCP command must be a non-empty string list")
-
+                  if not item.get("name") or not isinstance(command, list) or not command or not all(isinstance(x, str) and x for x in command):
+                      raise SystemExit(f"{path}: invalid MCP server entry")
               for item in data["git_repos"]:
                   if not isinstance(item.get("name"), str) or "/" not in item["name"]:
                       raise SystemExit(f"{path}: repository name must be owner/repository")
-                  url = item.get("url", "")
-                  if not isinstance(url, str) or not url.startswith("https://github.com/"):
-                      raise SystemExit(f"{path}: repository URL must use https://github.com/")
-                  if not item.get("description", "").strip():
+                  if not isinstance(item.get("url"), str) or not item["url"].startswith("https://github.com/"):
+                      raise SystemExit(f"{path}: repository URL must use HTTPS GitHub")
+                  if not isinstance(item.get("description"), str) or not item["description"].strip():
                       raise SystemExit(f"{path}: repository description is required")
-
               template = templates / f"{path.stem}.CLAUDE.md"
               if not template.is_file():
                   raise SystemExit(f"{path}: missing template {template}")
+          print(f"Validated {len(packs)} role pack(s).")
 
-          print(f"Validated {len(files)} role pack(s).")
           skills = sorted(Path("skills").glob("*/SKILL.md"))
           if not skills:
               raise SystemExit("No bundled skills found.")
           for path in skills:
-              content = path.read_text(encoding="utf-8")
-              lines = content.splitlines()
+              lines = path.read_text(encoding="utf-8").splitlines()
               if not lines or lines[0].strip() != "---":
                   raise SystemExit(f"{path}: missing YAML frontmatter")
               try:
@@ -108,26 +86,33 @@ jobs:
                   if ":" in line:
                       key, value = line.split(":", 1)
                       fields[key.strip()] = value.strip()
-              if fields.get("name") != path.parent.name:
-                  raise SystemExit(f"{path}: name must match folder")
-              if not fields.get("description") or not content[end + 1:]:
-                  raise SystemExit(f"{path}: description or skill body missing")
+              if fields.get("name") != path.parent.name or not fields.get("description") or not lines[end + 1:]:
+                  raise SystemExit(f"{path}: invalid skill metadata or empty body")
           print(f"Validated {len(skills)} skill(s).")
+
+          index = Path("marketplace/community-skills.json")
+          if index.exists():
+              entries = json.loads(index.read_text(encoding="utf-8"))
+              if not isinstance(entries, list):
+                  raise SystemExit("Community catalogue must be a JSON array")
+              print(f"Validated {len(entries)} community marketplace entries.")
           PY
 
       - name: Run unit tests
         run: python -m unittest discover -s tests -v
 
-      - name: Smoke-test CLI
+      - name: Smoke-test marketplace
+        run: python marketplace.py list
+
+      - name: Smoke-test every role pack
+        run: |
+          for file in registry/*.json; do
+            role="$(basename "$file" .json)"
+            echo "Checking role: $role"
+            python tuner.py "$role" --dry-run
+          done
+
+      - name: Smoke-test skill commands
         run: |
           python tuner.py --list-skills
           python tuner.py --install-skills --dry-run
-          python tuner.py coder --dry-run
-          python tuner.py gamedev --dry-run
-          python tuner.py video --dry-run
-
-      - name: Smoke-test role previews
-        run: |
-          python tuner.py coder --dry-run
-          python tuner.py gamedev --dry-run
-          python tuner.py video --dry-run
