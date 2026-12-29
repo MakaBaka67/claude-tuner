@@ -27,6 +27,7 @@ Tell `claude-tuner` what kind of work you do—software engineering, game develo
 - [What happens during installation?](#what-happens-during-installation)
 - [Configuration locations](#configuration-locations)
 - [Safety and limitations](#safety-and-limitations)
+- [Security metrics](#security-metrics)
 - [Troubleshooting](#troubleshooting)
 - [Contributing](#contributing)
 - [License](#license)
@@ -210,6 +211,13 @@ asks for confirmation before installation.
 - Existing skill directories are never overwritten.
 - GitHub discovery is subject to public API rate limits.
 - MCP servers may launch external programs when used; understand their commands.
+
+## Security metrics
+
+The repository runs [OpenSSF Scorecard](.github/workflows/scorecard.yml) to
+assess security practices and publish machine-readable results to GitHub code
+scanning. See [docs/SECURITY-METRICS.md](docs/SECURITY-METRICS.md) for how to
+inspect results and why Scorecard is different from OpenSSF Criticality Score.
 
 ## Troubleshooting
 
