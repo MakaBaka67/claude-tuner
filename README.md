@@ -18,6 +18,7 @@ Tell `claude-tuner` what kind of work you do—software engineering, game develo
 - [Included role packs](#included-role-packs)
 - [Requirements](#requirements)
 - [Installation](#installation)
+- [PyPI package](#pypi-package)
 - [Quick start](#quick-start)
 - [Skill library](#skill-library)
 - [Skill marketplace](#skill-marketplace)
@@ -97,6 +98,16 @@ git clone https://github.com/mrdecomantre-hash/claude-tuner.git
 Set-Location claude-tuner
 py -3 --version
 ```
+
+## PyPI package
+
+A PyPI distribution is being prepared. After the first successful publication, install it with:
+
+```bash
+python -m pip install claude-tuner
+```
+
+The PyPI upload is not available until the maintainer completes the one-time Trusted Publisher setup and publishes a GitHub Release. See [docs/PUBLISHING.md](docs/PUBLISHING.md).
 
 ## Quick start
 
@@ -214,8 +225,8 @@ asks for confirmation before installation.
 
 Contributions are welcome: new role packs, skills, community marketplace entries,
 tests, safer installation behavior, and documentation improvements. Read
-[CONTRIBUTING.md](CONTRIBUTING.md) and [marketplace/README.md](marketplace/README.md)
-before opening a pull request.
+[CONTRIBUTING.md](CONTRIBUTING.md), [marketplace/README.md](marketplace/README.md),
+and [docs/PUBLISHING.md](docs/PUBLISHING.md) before opening a pull request.
 
 ## License
 

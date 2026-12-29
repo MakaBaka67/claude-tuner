@@ -12,6 +12,9 @@ from pathlib import Path
 import tuner
 
 BASE_DIR = Path(__file__).resolve().parent
+_INSTALLED_DATA_DIR = Path(sys.prefix) / "share" / "claude-tuner"
+if not (BASE_DIR / "marketplace").is_dir() and (_INSTALLED_DATA_DIR / "marketplace").is_dir():
+    BASE_DIR = _INSTALLED_DATA_DIR
 COMMUNITY_INDEX = BASE_DIR / "marketplace" / "community-skills.json"
 INSTALL_ROOT = Path.home() / ".claude" / "skills"
 NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")

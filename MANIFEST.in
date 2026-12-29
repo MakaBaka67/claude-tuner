@@ -1,0 +1,8 @@
+include README.md
+include LICENSE
+include CHANGELOG.md
+recursive-include registry *.json
+recursive-include templates *.md
+recursive-include skill *.md
+recursive-include skills */SKILL.md
+recursive-include marketplace *.json *.md

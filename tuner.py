@@ -2,6 +2,7 @@ import argparse
 import json
 import re
 import shutil
+import sys
 import subprocess
 import urllib.error
 import urllib.parse
@@ -9,6 +10,9 @@ import urllib.request
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
+_INSTALLED_DATA_DIR = Path(sys.prefix) / "share" / "claude-tuner"
+if not (BASE_DIR / "registry").is_dir() and (_INSTALLED_DATA_DIR / "registry").is_dir():
+    BASE_DIR = _INSTALLED_DATA_DIR
 CLAUDE_DIR = Path.home() / ".claude"
 INSTALL_ROOT = CLAUDE_DIR / "tuner-repos"
 SKILL_INSTALL_ROOT = CLAUDE_DIR / "skills"
